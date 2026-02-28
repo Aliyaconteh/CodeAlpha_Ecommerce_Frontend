@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - E-Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root {
+      --primary-color: #0d6efd;
+      --secondary-color: #6f42c1;
+      --accent-color: #20c997;
+      --danger-color: #dc3545;
+      --warning-color: #ffc107;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .register-container {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    
+    .register-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .register-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    }
+    
+    .register-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    
+    .register-header h1 {
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    
+    .register-header p {
+      color: #6c757d;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    
+    .register-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 2.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #495057;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .form-label .required {
+      color: var(--danger-color);
+      font-size: 1.2rem;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+    }
+    
+    .input-with-icon {
+      position: relative;
+    }
+    
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      font-size: 1.1rem;
+    }
+    
+    .input-with-icon .form-control {
+      padding-left: 50px;
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #6c757d;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 5px;
+    }
+    
+    .password-toggle:hover {
+      color: var(--primary-color);
+    }
+    
+    .form-requirements {
+      font-size: 0.8rem;
+      color: #6c757d;
+      margin-top: 8px;
+      padding-left: 5px;
+    }
+    
+    .form-requirements ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .form-requirements li {
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .form-requirements li.valid {
+      color: var(--accent-color);
+    }
+    
+    .form-requirements li.invalid {
+      color: #6c757d;
+    }
+    
+    .register-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .register-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+    }
+    
+    .register-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .register-footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .register-footer p {
+      color: #6c757d;
+      margin-bottom: 15px;
+    }
+    
+    .login-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.3s ease;
+    }
+    
+    .login-link:hover {
+      color: var(--secondary-color);
+      text-decoration: underline;
+    }
+    
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      position: relative;
+    }
+    
+    .terms-checkbox input {
+      margin-top: 3px;
+    }
+    
+    .terms-checkbox label {
+      font-size: 0.85rem;
+      color: #495057;
+      line-height: 1.5;
+    }
+    
+    .terms-checkbox a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .terms-checkbox a:hover {
+      text-decoration: underline;
+    }
+    
+    .terms-error {
+      color: var(--danger-color);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+    
+    .terms-checkbox.has-error {
+      border-color: var(--danger-color);
+      background: rgba(220, 53, 69, 0.05);
+    }
+    
+    .terms-checkbox.has-error .terms-error {
+      display: block;
+    }
+    
+    /* Error states */
+    .error-message {
+      color: var(--danger-color);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+    
+    .has-error .form-control {
+      border-color: var(--danger-color);
+    }
+    
+    .has-error .error-message {
+      display: block;
+    }
+    
+    /* Success message */
+    .success-message {
+      color: var(--accent-color);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+    
+    /* Loading state */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Responsive design */
+    @media (max-width: 576px) {
+      .register-card {
+        padding: 30px 25px;
+      }
+      
+      .register-header h1 {
+        font-size: 1.75rem;
+      }
+      
+      .form-control {
+        padding: 12px 14px;
+      }
+      
+      .input-with-icon .form-control {
+        padding-left: 45px;
+      }
+    }
+    
+    /* Brand link */
+    .brand-link {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .brand-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .brand-link a:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <!-- Brand Link -->
+    <div class="brand-link">
+      <a href="../index.html">
+        <i class="bi bi-shop"></i>
+        E-Shop
+      </a>
+    </div>
+    
+    <!-- Register Card -->
+    <div class="register-card">
+      <!-- Register Icon -->
+      <div class="register-icon">
+        <i class="bi bi-person-plus"></i>
+      </div>
+      
+      <!-- Register Header -->
+      <div class="register-header">
+        <h1>Create Account</h1>
+        <p>Join our community and start shopping today</p>
+      </div>
+      
+      <!-- Register Form -->
+      <form id="register-form">
+        <!-- Name Field -->
+        <div class="form-group" id="name-group">
+          <label class="form-label" for="name">
+            <i class="bi bi-person"></i> Full Name <span class="required">*</span>
+          </label>
+          <div class="input-with-icon">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="error-message" id="name-error"></div>
+        </div>
+        
+        <!-- Email Field -->
+        <div class="form-group" id="email-group">
+          <label class="form-label" for="email">
+            <i class="bi bi-envelope"></i> Email Address <span class="required">*</span>
+          </label>
+          <div class="input-with-icon">
+            <i class="bi bi-envelope input-icon"></i>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+          </div>
+          <div class="error-message" id="email-error"></div>
+        </div>
+        
+        <!-- Address Field -->
+        <div class="form-group" id="address-group">
+          <label class="form-label" for="address">
+            <i class="bi bi-geo-alt"></i> Delivery Address
+          </label>
+          <div class="input-with-icon">
+            <i class="bi bi-geo-alt input-icon"></i>
+            <textarea id="address" class="form-control" placeholder="Enter your delivery address (optional)" rows="3"></textarea>
+          </div>
+          <div class="error-message" id="address-error"></div>
+        </div>
+        
+        <!-- Password Field -->
+        <div class="form-group" id="password-group">
+          <label class="form-label" for="password">
+            <i class="bi bi-lock"></i> Password <span class="required">*</span>
+          </label>
+          <div class="input-with-icon">
+            <i class="bi bi-lock input-icon"></i>
+            <input type="password" id="password" class="form-control" placeholder="Create a strong password" required>
+            <button type="button" class="password-toggle" id="password-toggle">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="error-message" id="password-error"></div>
+          
+          <!-- Password Requirements -->
+          <div class="form-requirements">
+            <ul>
+              <li class="invalid" id="req-length">
+                <i class="bi bi-circle"></i> At least 8 characters
+              </li>
+              <li class="invalid" id="req-uppercase">
+                <i class="bi bi-circle"></i> One uppercase letter
+              </li>
+              <li class="invalid" id="req-lowercase">
+                <i class="bi bi-circle"></i> One lowercase letter
+              </li>
+              <li class="invalid" id="req-number">
+                <i class="bi bi-circle"></i> One number
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Confirm Password Field -->
+        <div class="form-group" id="confirm-password-group">
+          <label class="form-label" for="confirm-password">
+            <i class="bi bi-lock-fill"></i> Confirm Password <span class="required">*</span>
+          </label>
+          <div class="input-with-icon">
+            <i class="bi bi-lock-fill input-icon"></i>
+            <input type="password" id="confirm-password" class="form-control" placeholder="Confirm your password" required>
+            <button type="button" class="password-toggle" id="confirm-password-toggle">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="error-message" id="confirm-password-error"></div>
+        </div>
+        
+        <!-- Terms and Conditions -->
+        <div class="terms-checkbox" id="terms-group">
+          <input type="checkbox" id="terms" name="terms">
+          <label for="terms">
+            I agree to the <a href="#" onclick="showAlert('Terms and conditions would appear here','info'); return false;">Terms of Service</a> and <a href="#" onclick="showAlert('Privacy policy would appear here','info'); return false;">Privacy Policy</a>
+          </label>
+          <div class="terms-error" id="terms-error">Please agree to the Terms of Service and Privacy Policy</div>
+        </div>
+        
+        <!-- Register Button -->
+        <button type="submit" class="register-btn" id="register-btn">
+          <i class="bi bi-person-plus"></i> Create Account
+        </button>
+        
+        <!-- Success Message -->
+        <div class="success-message" id="success-message"></div>
+      </form>
+      
+      <!-- Register Footer -->
+      <div class="register-footer">
+        <p>Already have an account?</p>
+        <a href="login.html" class="login-link">
+          <i class="bi bi-box-arrow-in-right"></i> Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/alerts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const registerForm = document.getElementById('register-form');
+      const registerBtn = document.getElementById('register-btn');
+      const passwordToggle = document.getElementById('password-toggle');
+      const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+      const passwordInput = document.getElementById('password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const successMessage = document.getElementById('success-message');
+      const termsCheckbox = document.getElementById('terms');
+      const termsGroup = document.getElementById('terms-group');
+      const termsError = document.getElementById('terms-error');
+      
+      let showTermsError = false; // Only show terms error after first submission attempt
+      
+      // Password toggle functionality
+      passwordToggle.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+      });
+      
+      confirmPasswordToggle.addEventListener('click', function() {
+        const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirmPasswordInput.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+      });
+      
+      // Password strength validation
+      function validatePassword(password) {
+        const requirements = {
+          length: password.length >= 8,
+          uppercase: /[A-Z]/.test(password),
+          lowercase: /[a-z]/.test(password),
+          number: /[0-9]/.test(password)
+        };
+        
+        // Update requirement indicators
+        document.getElementById('req-length').className = requirements.length ? 'valid' : 'invalid';
+        document.getElementById('req-uppercase').className = requirements.uppercase ? 'valid' : 'invalid';
+        document.getElementById('req-lowercase').className = requirements.lowercase ? 'valid' : 'invalid';
+        document.getElementById('req-number').className = requirements.number ? 'valid' : 'invalid';
+        
+        // Update icons
+        const iconClass = 'bi bi-' + (requirements.length ? 'check-circle' : 'circle');
+        document.getElementById('req-length').querySelector('i').className = iconClass;
+        
+        document.getElementById('req-uppercase').querySelector('i').className = 
+          'bi bi-' + (requirements.uppercase ? 'check-circle' : 'circle');
+        
+        document.getElementById('req-lowercase').querySelector('i').className = 
+          'bi bi-' + (requirements.lowercase ? 'check-circle' : 'circle');
+        
+        document.getElementById('req-number').querySelector('i').className = 
+          'bi bi-' + (requirements.number ? 'check-circle' : 'circle');
+        
+        return Object.values(requirements).every(req => req === true);
+      }
+      
+      // Form validation - ONLY validates form fields, not terms
+      function validateFormFields() {
+        let isValid = true;
+        
+        // Clear previous errors (except terms error on first attempt)
+        const errorMessages = document.querySelectorAll('.error-message');
+        errorMessages.forEach(msg => {
+          msg.style.display = 'none';
+          msg.textContent = '';
+        });
+        
+        const formGroups = document.querySelectorAll('.form-group');
+        formGroups.forEach(group => {
+          group.classList.remove('has-error');
+        });
+        
+        // Clear terms error when user starts typing again
+        if (!showTermsError) {
+          termsGroup.classList.remove('has-error');
+          termsError.style.display = 'none';
+        }
+        
+        // Validate name
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+          markFieldAsError('name', 'Please enter your full name');
+          isValid = false;
+        } else if (name.length < 2) {
+          markFieldAsError('name', 'Name must be at least 2 characters');
+          isValid = false;
+        }
+        
+        // Validate email
+        const email = document.getElementById('email').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+          markFieldAsError('email', 'Please enter your email address');
+          isValid = false;
+        } else if (!emailRegex.test(email)) {
+          markFieldAsError('email', 'Please enter a valid email address');
+          isValid = false;
+        }
+        
+        // Validate password
+        const password = document.getElementById('password').value;
+        if (!password) {
+          markFieldAsError('password', 'Please create a password');
+          isValid = false;
+        } else if (!validatePassword(password)) {
+          markFieldAsError('password', 'Please meet all password requirements');
+          isValid = false;
+        }
+        
+        // Validate confirm password
+        const confirmPassword = document.getElementById('confirm-password').value;
+        if (!confirmPassword) {
+          markFieldAsError('confirm-password', 'Please confirm your password');
+          isValid = false;
+        } else if (password !== confirmPassword) {
+          markFieldAsError('confirm-password', 'Passwords do not match');
+          isValid = false;
+        }
+        
+        // Update button state - enable button even if terms not checked
+        // User can fill form first, then check terms
+        registerBtn.disabled = !isValid;
+        return isValid;
+      }
+      
+      // Full form validation including terms (for submission)
+      function validateFullForm() {
+        const fieldsValid = validateFormFields();
+        const termsValid = termsCheckbox.checked;
+        
+        // Show terms error only if fields are valid but terms not checked
+        if (fieldsValid && !termsValid) {
+          showTermsError = true;
+          termsGroup.classList.add('has-error');
+          termsError.style.display = 'block';
+          return false;
+        }
+        
+        // Hide terms error if user checks the box
+        if (termsValid) {
+          showTermsError = false;
+          termsGroup.classList.remove('has-error');
+          termsError.style.display = 'none';
+        }
+        
+        return fieldsValid && termsValid;
+      }
+      
+      function markFieldAsError(fieldId, message) {
+        const errorId = fieldId + '-error';
+        const errorMsg = document.getElementById(errorId);
+        const fieldGroup = document.getElementById(fieldId + '-group');
+        
+        if (errorMsg && fieldGroup) {
+          errorMsg.textContent = message;
+          errorMsg.style.display = 'block';
+          fieldGroup.classList.add('has-error');
+        }
+      }
+      
+      // Real-time validation for form fields ONLY (not terms)
+      const inputs = document.querySelectorAll('#register-form input[type="text"], #register-form input[type="email"], #register-form input[type="password"], #register-form textarea');
+      inputs.forEach(input => {
+        input.addEventListener('input', function() {
+          if (this.id === 'password') {
+            validatePassword(this.value);
+          }
+          validateFormFields(); // Only validate fields, not terms
+        });
+        
+        input.addEventListener('blur', function() {
+          validateFormFields(); // Only validate fields, not terms
+        });
+      });
+      
+      // Validate terms when checkbox is clicked
+      termsCheckbox.addEventListener('change', function() {
+        if (showTermsError) {
+          validateFullForm(); // Re-validate full form when terms are checked
+        } else {
+          validateFormFields(); // Just validate fields otherwise
+        }
+      });
+      
+      // Password strength indicator on input
+      passwordInput.addEventListener('input', function() {
+        validatePassword(this.value);
+      });
+      
+      // Form submission
+      registerForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Validate full form including terms
+        if (!validateFullForm()) {
+          if (!termsCheckbox.checked) {
+            // Set flag to show terms error
+            showTermsError = true;
+            termsGroup.classList.add('has-error');
+            termsError.style.display = 'block';
+            
+            // Scroll to terms checkbox
+            termsGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+        
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const address = document.getElementById('address').value.trim();
+        
+        // Show loading state
+        registerBtn.innerHTML = '<span class="loading-spinner"></span> Creating Account...';
+        registerBtn.disabled = true;
+        
+        try {
+          const res = await fetch('http://localhost:5000/api/auth/register', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ 
+              name: name,
+              email: email, 
+              password: password,
+              address: address,
+              role: 'user' // Default role for new users
+            })
+          });
+          
+          const data = await res.json();
+          
+          if (!res.ok) {
+            // Handle specific error messages
+            let errorMessage = data.message || 'Registration failed';
+            
+            if (data.errors) {
+              // Handle validation errors from backend
+              if (data.errors.email) {
+                markFieldAsError('email', data.errors.email);
+              }
+              if (data.errors.password) {
+                markFieldAsError('password', data.errors.password);
+              }
+              if (data.errors.name) {
+                markFieldAsError('name', data.errors.name);
+              }
+              errorMessage = 'Please check the form for errors';
+            } else if (res.status === 409) {
+              markFieldAsError('email', 'Email already exists');
+              errorMessage = 'Email is already registered';
+            }
+            
+            throw new Error(errorMessage);
+          }
+          
+          // Show success message
+          successMessage.textContent = 'Account created successfully! Redirecting to login...';
+          successMessage.style.display = 'block';
+          successMessage.style.color = 'var(--accent-color)';
+          
+          // Reset button
+          registerBtn.innerHTML = '<i class="bi bi-check-circle"></i> Account Created!';
+          
+          // Redirect to login page after 2 seconds
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 2000);
+          
+        } catch (err) {
+          console.error('Registration error:', err);
+          
+          // Show error message
+          successMessage.textContent = err.message || 'Registration failed. Please try again.';
+          successMessage.style.display = 'block';
+          successMessage.style.color = 'var(--danger-color)';
+          
+          // Reset button
+          registerBtn.innerHTML = '<i class="bi bi-person-plus"></i> Create Account';
+          registerBtn.disabled = false;
+          
+          // Re-validate form
+          validateFormFields();
+        }
+      });
+      
+      // Initialize form validation (fields only)
+      validateFormFields();
+      
+      // Enable form field interaction without terms check
+      registerBtn.disabled = false; // Enable button initially for user to fill form
+    });
+  </script>
+</body>
+</html>
